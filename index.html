@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DWEC - Demostración de Métodos de Arrays (RA3/RA4)</title>
+<!-- Enlace a Bootstrap 5.3 para estilos base -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    /* Estilos globales del cuerpo de la página */
+    body {
+        background-color: #f4f6f9; /* Fondo suave */
+        font-family: 'Inter', sans-serif;
+    }
+    .container {
+        max-width: 1100px;
+    }
+
+    /* Estilos para cada sección de método */
+    .method-section {
+        margin: 30px 0;
+        padding: 20px;
+        border-radius: 12px;
+        background-color: #ffffff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e0e0e0;
+    }
+
+    /* Estilos para el encabezado de cada método */
+    .method-header {
+        background: linear-gradient(90deg, #0d6efd, #0b5ed7); /* Gradiente de Bootstrap Primary */
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+    .method-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    /* Estilos para el bloque de código de ejemplo */
+    pre {
+        background-color: #e9ecef; /* Color de fondo para código */
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 0.9em;
+        overflow-x: auto;
+    }
+
+    /* Estilos de botones (adaptando el look de Bootstrap) */
+    .btn-primary {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        transition: background-color 0.3s;
+    }
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+        border-color: #0b5ed7;
+    }
+
+    /* Estilos para el contenedor de resultados */
+    .alert-secondary {
+        background-color: #f0f8ff;
+        border-left: 5px solid #0d6efd;
+        font-weight: bold;
+    }
+
+    /* Estilo para comentarios dentro del código (solo visual) */
+    .code-comment {
+        color: #008000;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header class="text-center my-5">
+        <h1 class="display-5 fw-bold text-primary">DWEC: 39 Métodos de Array en Acción</h1>
+        <p class="lead text-secondary">Demostración interactiva de los Resultados de Aprendizaje RA3 y RA4.</p>
+    </header>
+
+    <!-- Contenedor donde se insertarán las secciones dinámicamente -->
+    <div id="examples"></div>
+
+    <footer class="text-center my-5 py-3 border-top">
+        <p class="text-muted mb-0">Proyecto desarrollado para el Módulo Profesional DWEC. Profesor: Carlos Basulto Pardo.</p>
+    </footer>
+</div>
+
+<!-- Script de Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const examples = [
+        {
+            method: "1. Array.prototype.at()",
+            description: "Accede al elemento en una posición específica. Soporta índices negativos, contando desde el final.",
+            example: `let array = [10, 20, 30, 40, 50];
+<span class="code-comment">// Índice positivo: 20</span>
+console.log(array.at(1));
+<span class="code-comment">// Índice negativo: 50</span>
+console.log(array.at(-1));`,
+            execute: () => {
+                let array = [10, 20, 30, 40, 50];
+                return { 'at(1)': array.at(1), 'at(-1)': array.at(-1) };
+            }
+        },
+        {
+            method: "2. Array.prototype.concat()",
+            description: "Combina dos o más arrays y devuelve un *nuevo* array (inmutable).",
+            example: `let array = [10, 20, 30, 40, 50];
+let extra = [60, 70];
+let combinado = array.concat(extra);`,
+            execute: () => {
+                let array = [10, 20, 30, 40, 50];
+                let extra = [60, 70];
+                return array.concat(extra);
+            }
+        },
+        {
+            method: "3. Array.prototype.copyWithin()",
+            description: "Copia una secuencia de elementos dentro del array en la posición de inicio, *modificando el original* (mutable).",
+            example: `<span class="code-comment">// Estado inicial del array: [10, 20, 30, 40, 50]</span>
+array.copyWithin(0, 3); <span class="code-comment">// Copia [40, 50] al índice 0</span>`,
+            execute: () => {
+                let array = [10, 20, 30, 40, 50]; // Estado inicial del anexo
+                array.copyWithin(0, 3);
+                return array; // [40, 50, 30, 40, 50]
+            }
+        },
+        {
+            method: "4. Array.prototype.entries()",
+            description: "Devuelve un nuevo objeto Iterador de Array que contiene los pares clave/valor ([índice, valor]) para cada índice.",
+            example: `for (const [index, value] of array.entries()) {
+    console.log(index, value);
+}`,
+            execute: () => {
+                let array = [40, 50, 30, 40, 50]; // Estado después de copyWithin
+                let output = [];
+                for (const [index, value] of array.entries()) {
+                    output.push(`[${index}, ${value}]`);
+                }
+                return output.join(', ');
+            }
+        },
+        {
+            method: "5. Array.prototype.every()",
+            description: "Comprueba si *todos* los elementos del array cumplen la condición implementada por la función dada.",
+            example: `let array = [40, 50, 30, 40, 50];
+console.log(array.every(n => n > 20)); <span class="code-comment">// false, por el 20 y 10.</span>`,
+            execute: () => {
+                let array = [40, 50, 30, 40, 50]; // Estado después de copyWithin
+                return array.every(n => n > 20);
+            }
+        },
+        {
+            method: "6. Array.prototype.fill()",
+            description: "Rellena con un valor estático todos los elementos de un array desde un índice inicial a uno final (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 50, 30, 40, 50]</span>
+array.fill(0, 1, 3); <span class="code-comment">// Rellena con 0 desde índice 1 (incl.) hasta 3 (excl.)</span>`,
+            execute: () => {
+                let array = [40, 50, 30, 40, 50]; // Estado después de copyWithin
+                array.fill(0, 1, 3);
+                return array; // [40, 0, 0, 40, 50]
+            }
+        },
+        {
+            method: "7. Array.prototype.filter()",
+            description: "Crea un *nuevo* array con todos los elementos que pasan la prueba implementada por la función (inmutable).",
+            example: `let array = [40, 0, 0, 40, 50];
+let filtrado = array.filter(n => n > 30);`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.filter(n => n > 30);
+            }
+        },
+        {
+            method: "8. Array.prototype.find()",
+            description: "Devuelve el valor del *primer* elemento en el array que cumple la función de prueba proporcionada.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.find(n => n > 30)); <span class="code-comment">// El primer valor > 30</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.find(n => n > 30);
+            }
+        },
+        {
+            method: "9. Array.prototype.findIndex()",
+            description: "Devuelve el *índice* del primer elemento que cumple con la función de prueba.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.findIndex(n => n > 30)); <span class="code-comment">// Índice del 40, que es 0</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.findIndex(n => n > 30);
+            }
+        },
+        {
+            method: "10. Array.prototype.findLast()",
+            description: "Devuelve el valor del *último* elemento en el array que cumple la función de prueba.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.findLast(n => n > 30)); <span class="code-comment">// El último valor > 30, que es 50</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.findLast(n => n > 30);
+            }
+        },
+        {
+            method: "11. Array.prototype.findLastIndex()",
+            description: "Devuelve el *índice* del último elemento que cumple la condición.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.findLastIndex(n => n > 30)); <span class="code-comment">// Índice del 50, que es 4</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.findLastIndex(n => n > 30);
+            }
+        },
+        {
+            method: "12. Array.prototype.flat()",
+            description: "Crea un *nuevo* array con todos los sub-arrays concatenados recursivamente hasta la profundidad especificada (inmutable).",
+            example: `let nested = [1, [2, [3, 4]]];
+console.log(nested.flat(2)); <span class="code-comment">// Aplanar hasta 2 niveles de profundidad</span>`,
+            execute: () => {
+                let nested = [1, [2, [3, 4]]];
+                return nested.flat(2);
+            }
+        },
+        {
+            method: "13. Array.prototype.flatMap()",
+            description: "Combina `map` y `flat(1)`. Mapea cada elemento y aplana el resultado en un nuevo array (inmutable).",
+            example: `let duplicados = [1, 2, 3];
+console.log(duplicados.flatMap(n => [n, n * 2])); <span class="code-comment">// [1, 2], [2, 4], [3, 6] -> [1, 2, 2, 4, 3, 6]</span>`,
+            execute: () => {
+                let duplicados = [1, 2, 3];
+                return duplicados.flatMap(n => [n, n * 2]);
+            }
+        },
+        {
+            method: "14. Array.prototype.forEach()",
+            description: "Ejecuta una función proporcionada *una vez* por cada elemento del array. No devuelve nada.",
+            example: `let array = [40, 0, 0, 40, 50];
+array.forEach(n => console.log(n));`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                let logs = [];
+                array.forEach(n => logs.push(n));
+                return "Ejecutado con logs: " + logs.join(', ');
+            }
+        },
+        {
+            method: "15. Array.prototype.includes()",
+            description: "Determina si un array incluye un determinado valor, devolviendo `true` o `false`.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.includes(40)); <span class="code-comment">// true</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.includes(40);
+            }
+        },
+        {
+            method: "16. Array.prototype.indexOf()",
+            description: "Devuelve el *primer* índice en el que se puede encontrar un elemento dado.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.indexOf(40)); <span class="code-comment">// Índice 0</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.indexOf(40);
+            }
+        },
+        {
+            method: "17. Array.prototype.join()",
+            description: "Une todos los elementos de un array en una cadena y devuelve esta cadena, usando el separador especificado.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.join("-")); <span class="code-comment">// "40-0-0-40-50"</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.join("-");
+            }
+        },
+        {
+            method: "18. Array.prototype.keys()",
+            description: "Devuelve un nuevo objeto Iterador de Array que contiene las *claves* (índices) para cada índice.",
+            example: `for (const key of array.keys()) {
+    console.log(key);
+}`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                let keys = [];
+                for (const key of array.keys()) {
+                    keys.push(key);
+                }
+                return keys.join(', ');
+            }
+        },
+        {
+            method: "19. Array.prototype.lastIndexOf()",
+            description: "Devuelve el *último* índice en el que se puede encontrar un elemento dado.",
+            example: `let array = [40, 0, 0, 40, 50];
+console.log(array.lastIndexOf(40)); <span class="code-comment">// Índice 3</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.lastIndexOf(40);
+            }
+        },
+        {
+            method: "20. Array.prototype.map()",
+            description: "Crea un *nuevo* array con los resultados de la llamada a la función indicada aplicados a cada uno de sus elementos (inmutable).",
+            example: `let array = [40, 0, 0, 40, 50];
+let mapeado = array.map(n => n * 2); <span class="code-comment">// Duplica cada valor</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                return array.map(n => n * 2);
+            }
+        },
+        {
+            method: "21. Array.prototype.pop()",
+            description: "Elimina el *último* elemento de un array y devuelve ese elemento. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 0, 0, 40, 50]</span>
+let elemento = array.pop(); <span class="code-comment">// 50</span>
+console.log(array); <span class="code-comment">// [40, 0, 0, 40]</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 50]; // Estado después de fill
+                const popped = array.pop();
+                return { elemento_eliminado: popped, array_resultante: array };
+            }
+        },
+        {
+            method: "22. Array.prototype.push()",
+            description: "Agrega uno o más elementos al final de un array y devuelve la nueva longitud. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 0, 0, 40] (después de pop)</span>
+array.push(60);
+console.log(array); <span class="code-comment">// [40, 0, 0, 40, 60]</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40]; // Estado después de pop
+                array.push(60);
+                return array;
+            }
+        },
+        {
+            method: "23. Array.prototype.reduce()",
+            description: "Aplica una función a un acumulador y a cada valor (de izquierda a derecha) para reducirlo a un único valor.",
+            example: `let array = [40, 0, 0, 40, 60];
+<span class="code-comment">// Suma de todos los elementos (140)</span>
+console.log(array.reduce((acc, n) => acc + n, 0));`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 60]; // Estado después de push
+                return array.reduce((acc, n) => acc + n, 0);
+            }
+        },
+        {
+            method: "24. Array.prototype.reduceRight()",
+            description: "Igual que reduce, pero aplica la función de derecha a izquierda.",
+            example: `let array = [40, 0, 0, 40, 60];
+<span class="code-comment">// 0 - 60 - 40 - 0 - 0 - 40 = -140</span>
+console.log(array.reduceRight((acc, n) => acc - n, 0));`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 60]; // Estado después de push
+                return array.reduceRight((acc, n) => acc - n, 0);
+            }
+        },
+        {
+            method: "25. Array.prototype.reverse()",
+            description: "Invierte el orden de los elementos. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 0, 0, 40, 60]</span>
+array.reverse(); <span class="code-comment">// [60, 40, 0, 0, 40]</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40, 60]; // Estado después de push
+                array.reverse();
+                return array;
+            }
+        },
+        {
+            method: "26. Array.prototype.shift()",
+            description: "Elimina el *primer* elemento de un array y lo devuelve. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [60, 40, 0, 0, 40] (después de reverse)</span>
+let elemento = array.shift(); <span class="code-comment">// 60</span>
+console.log(array); <span class="code-comment">// [40, 0, 0, 40]</span>`,
+            execute: () => {
+                let array = [60, 40, 0, 0, 40]; // Estado después de reverse
+                const shifted = array.shift();
+                return { elemento_eliminado: shifted, array_resultante: array };
+            }
+        },
+        {
+            method: "27. Array.prototype.slice()",
+            description: "Devuelve una copia superficial de una porción del array en un *nuevo* array (inmutable).",
+            example: `let array = [40, 0, 0, 40]; (después de shift)
+console.log(array.slice(1, 3)); <span class="code-comment">// Desde índice 1 (incl.) hasta 3 (excl.) -> [0, 0]</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40]; // Estado después de shift
+                return array.slice(1, 3);
+            }
+        },
+        {
+            method: "28. Array.prototype.some()",
+            description: "Comprueba si al menos *un* elemento en el array cumple la condición implementada por la función dada.",
+            example: `let array = [40, 0, 0, 40];
+console.log(array.some(n => n > 30)); <span class="code-comment">// true (40)</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40]; // Estado después de shift
+                return array.some(n => n > 30);
+            }
+        },
+        {
+            method: "29. Array.prototype.sort()",
+            description: "Ordena los elementos de un array y devuelve el array ordenado. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 0, 0, 40] (después de shift)</span>
+array.sort((a, b) => b - a); <span class="code-comment">// Ordena descendente: [40, 40, 0, 0]</span>`,
+            execute: () => {
+                let array = [40, 0, 0, 40]; // Estado después de shift
+                array.sort((a, b) => b - a);
+                return array;
+            }
+        },
+        {
+            method: "30. Array.prototype.splice()",
+            description: "Cambia el contenido de un array eliminando elementos existentes y/o agregando nuevos. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 40, 0, 0] (después de sort)</span>
+<span class="code-comment">// Elimina 2 elementos desde índice 1, agrega 100, 200.</span>
+array.splice(1, 2, 100, 200); <span class="code-comment">// [40, 100, 200, 0]</span>`,
+            execute: () => {
+                let array = [40, 40, 0, 0]; // Estado después de sort
+                array.splice(1, 2, 100, 200);
+                return array;
+            }
+        },
+        {
+            method: "31. Array.prototype.[@@iterator]()",
+            description: "El iterador por defecto del array (implícito en bucles `for...of`). Devuelve los *valores* del array.",
+            example: `for (const value of array) {
+    console.log(value);
+}`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                let values = [];
+                for (const value of array) {
+                    values.push(value);
+                }
+                return values.join(', ');
+            }
+        },
+        {
+            method: "32. Array.prototype.toLocaleString()",
+            description: "Devuelve una cadena representando los elementos del array, usando la configuración regional del sistema.",
+            example: `let array = [40, 100, 200, 0];
+console.log(array.toLocaleString()); <span class="code-comment">// Ejemplo: "40,100,200,0"</span>`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                // Sin parámetros, usa la configuración regional por defecto (es-ES, generalmente)
+                return array.toLocaleString();
+            }
+        },
+        {
+            method: "33. Array.prototype.toReversed()",
+            description: "Devuelve un *nuevo* array con los elementos en orden inverso. *No* modifica el original (inmutable).",
+            example: `let array = [40, 100, 200, 0];
+let reversed = array.toReversed(); <span class="code-comment">// [0, 200, 100, 40]</span>
+console.log(array); <span class="code-comment">// [40, 100, 200, 0] (Original sin modificar)</span>`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                return { array_invertido: array.toReversed(), array_original: array };
+            }
+        },
+        {
+            method: "34. Array.prototype.toSorted()",
+            description: "Devuelve un *nuevo* array con los elementos ordenados. *No* modifica el original (inmutable).",
+            example: `let array = [40, 100, 200, 0];
+let sorted = array.toSorted(); <span class="code-comment">// [0, 40, 100, 200]</span>`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                // Ordenar ascendente por defecto o con función de comparación
+                return array.toSorted((a, b) => a - b);
+            }
+        },
+        {
+            method: "35. Array.prototype.toSpliced()",
+            description: "Funciona como `splice()`, pero devuelve un *nuevo* array con los cambios. *No* modifica el original (inmutable).",
+            example: `let array = [40, 100, 200, 0];
+<span class="code-comment">// Quitar 1 elemento desde índice 1, añadir 300.</span>
+let spliced = array.toSpliced(1, 1, 300); <span class="code-comment">// [40, 300, 200, 0]</span>`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                return array.toSpliced(1, 1, 300);
+            }
+        },
+        {
+            method: "36. Array.prototype.toString()",
+            description: "Devuelve una cadena representando el array y sus elementos.",
+            example: `let array = [40, 100, 200, 0];
+console.log(array.toString()); <span class="code-comment">// "40,100,200,0"</span>`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                return array.toString();
+            }
+        },
+        {
+            method: "37. Array.prototype.unshift()",
+            description: "Agrega uno o más elementos al *inicio* del array. *Modifica el original* (mutable).",
+            example: `<span class="code-comment">// Estado: [40, 100, 200, 0]</span>
+array.unshift(10);
+console.log(array); <span class="code-comment">// [10, 40, 100, 200, 0]</span>`,
+            execute: () => {
+                let array = [40, 100, 200, 0]; // Estado después de splice
+                array.unshift(10);
+                return array;
+            }
+        },
+        {
+            method: "38. Array.prototype.values()",
+            description: "Devuelve un nuevo objeto Iterador de Array que contiene los *valores* para cada índice.",
+            example: `for (const value of array.values()) {
+    console.log(value);
+}`,
+            execute: () => {
+                let array = [10, 40, 100, 200, 0]; // Estado después de unshift
+                let values = [];
+                for (const value of array.values()) {
+                    values.push(value);
+                }
+                return values.join(', ');
+            }
+        },
+        {
+            method: "39. Array.prototype.with()",
+            description: "Devuelve un *nuevo* array con el elemento en el índice dado reemplazado por el nuevo valor. *No* modifica el original (inmutable).",
+            example: `let array = [10, 40, 100, 200, 0];
+let nuevoArray = array.with(2, 500); <span class="code-comment">// [10, 40, 500, 200, 0]</span>
+console.log(array); <span class="code-comment">// [10, 40, 100, 200, 0] (Original sin modificar)</span>`,
+            execute: () => {
+                let array = [10, 40, 100, 200, 0]; // Estado después de unshift
+                return { array_modificado: array.with(2, 500), array_original: array };
+            }
+        },
+    ];
+
+    // REFERENCIA: Manipulación del DOM (RA4)
+    // Renderizando las secciones dinámicamente
+    const container = document.getElementById("examples");
+    
+    examples.forEach(({ method, description, example, execute }, index) => {
+        const section = document.createElement("div");
+        section.className = "method-section";
+        section.innerHTML = `
+            <div class="method-header">
+                <h2>${method}</h2>
+            </div>
+            <p class="mb-2"><strong>Descripción:</strong> ${description}</p>
+            <h6 class="fw-bold mt-3 mb-1">Código de Ejemplo:</h6>
+            <pre><code>${example}</code></pre>
+            <button class="btn btn-primary" onclick="showResult(${index})">Ejecutar Ejemplo</button>
+            <div id="result-${index}" class="mt-3 alert alert-secondary" style="display: none; white-space: pre-wrap;"></div>
+        `;
+        container.appendChild(section);
+    });
+
+    /**
+     * Función para mostrar los resultados al hacer clic en "Ejecutar Ejemplo".
+     * Esto implementa la modificación del DOM en la interacción (RA4).
+     * @param {number} index - Índice del ejemplo a ejecutar.
+     */
+    function showResult(index) {
+        const resultDiv = document.getElementById(`result-${index}`);
+        
+        // Bloque try-catch para manejar errores de ejecución (Robustez)
+        try {
+            // Ejecuta la lógica específica de cada método
+            const result = examples[index].execute();
+            
+            // Verifica si el resultado es un array o un objeto para formatear bonito
+            let formattedResult;
+            if (Array.isArray(result) || (typeof result === 'object' && result !== null)) {
+                formattedResult = JSON.stringify(result, null, 2);
+            } else {
+                formattedResult = String(result);
+            }
+
+            // Actualiza el DOM con el resultado
+            resultDiv.style.display = "block";
+            resultDiv.textContent = `Resultado: ${formattedResult}`;
+
+        } catch (error) {
+            resultDiv.style.display = "block";
+            resultDiv.className = "mt-3 alert alert-danger";
+            resultDiv.textContent = `Error de Ejecución: ${error.message}`;
+            console.error(`Error en el método ${examples[index].method}:`, error);
+        }
+    }
+</script>
+</body>
+</html>
